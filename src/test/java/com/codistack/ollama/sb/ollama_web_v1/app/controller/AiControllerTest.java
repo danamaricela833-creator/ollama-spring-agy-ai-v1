@@ -4,12 +4,14 @@ import com.codistack.ollama.sb.ollama_web_v1.app.service.AiService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -66,5 +68,21 @@ class AiControllerTest {
                 .andExpect(content().string("Saludo para Ana"));
 
         verify(aiService).greeting("Ana");
+    }
+
+    @Test
+    void askJavaSpringExpertShouldAcceptAndReturnTextPlain() throws Exception {
+        String userPrompt = "¿Cómo funciona la inyección por constructor en Spring Boot?";
+        String expectedResponse = "Spring inyecta automáticamente las dependencias declaradas en el constructor.";
+        when(aiService.askJavaSpringExpert(userPrompt)).thenReturn(expectedResponse);
+
+        mockMvc.perform(post("/api/ai/expert")
+                        .contentType(MediaType.TEXT_PLAIN)
+                        .content(userPrompt))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_PLAIN))
+                .andExpect(content().string(expectedResponse));
+
+        verify(aiService).askJavaSpringExpert(userPrompt);
     }
 }

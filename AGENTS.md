@@ -18,15 +18,22 @@ Siempre que elabores o actualices un plan de trabajo o implementación:
 ## 2. Estado y estructura del repositorio
 
 - **Workspace:** `Ollama-web-v2`
+- **Repositorio GitHub:** `https://github.com/danamaricela833-creator/ollama-spring-agy-ai-v1` (rama `main`)
 - **Aplicación Maven:** `com.codistack.ollama.sb:ollama-web-v1` (Spring Boot `4.2.1`, Spring AI `2.1.1`, Java `25`, Maven Wrapper)
 - **Paquete base:** `com.codistack.ollama.sb.ollama_web_v1.app`
-- **Estado:** Fase 1 implementada (integración mínima con Spring AI + Ollama mediante `AiService`/`AiServiceImpl` y `AiController` con pruebas unitarias sin depender de Ollama encendido; repositorio Git inicializado en la rama `main`).
+- **Endpoints activos (`AiController`):**
+  - `GET /api/ai/generate` (`prompt`)
+  - `GET /api/ai/greeting` (`name`)
+  - `POST /api/ai/expert` (consume y produce `text/plain`, consulta al experto en Java y Spring Boot mediante `AiService.askJavaSpringExpert`)
+- **Pruebas automatizadas:** **9 pruebas** sin depender de Ollama encendido (`OllamaWebV1ApplicationTests`: 1, `AiServiceImplTest`: 3, `AiControllerTest`: 5).
+- **Estado:** Fase 1 implementada y ampliada con `POST /api/ai/expert`, documentación en `README.md` y repositorio publicado en GitHub en la rama `main`.
 
 ### Estructura del repositorio
 
 ```text
 Ollama-web-v2/
 ├── AGENTS.md                                      # Instrucciones, skills disponibles y reglas de activación
+├── README.md                                      # Documentación de uso, endpoints (curl/PowerShell) y pruebas
 ├── PLAN.md                                        # Plan activo en la raíz del proyecto
 ├── pom.xml                                        # Proyecto Maven (Spring Boot 4.2.1, Spring AI 2.1.1, Java 25, webmvc + ollama + devtools)
 ├── mvnw / mvnw.cmd                                # Maven Wrapper (Linux/macOS y Windows)
@@ -52,9 +59,9 @@ Ollama-web-v2/
 │   │       └── templates/                         # Plantillas web (Thymeleaf cuando aplique)
 │   └── test/
 │       └── java/com/codistack/ollama/sb/ollama_web_v1/app/
-│           ├── OllamaWebV1ApplicationTests.java   # Test de carga del contexto Spring Boot
-│           ├── controller/AiControllerTest.java   # Pruebas @WebMvcTest de AiController
-│           └── service/AiServiceImplTest.java     # Pruebas unitarias JUnit 5 + Mockito de AiServiceImpl
+│           ├── OllamaWebV1ApplicationTests.java   # Test de carga del contexto Spring Boot (1 prueba)
+│           ├── controller/AiControllerTest.java   # Pruebas @WebMvcTest de AiController (5 pruebas)
+│           └── service/AiServiceImplTest.java     # Pruebas unitarias JUnit 5 + Mockito de AiServiceImpl (3 pruebas)
 ├── .agents/
 │   └── skills/
 │       ├── spring-boot-best-practices/

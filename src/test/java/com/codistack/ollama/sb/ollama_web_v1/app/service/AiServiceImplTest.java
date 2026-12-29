@@ -61,9 +61,9 @@ class AiServiceImplTest {
     }
 
     @Test
-    void greetingShouldInvokeChatClientWithFrenchSystemPromptAndGreetingUserPrompt() {
+    void greetingShouldInvokeChatClientWithMandarinSystemPromptAndGreetingUserPrompt() {
         String name = "Maricela";
-        String expectedResponse = "Bonjour le monde, Maricela !";
+        String expectedResponse = "你好世界，Maricela！";
         when(callResponseSpec.content()).thenReturn(expectedResponse);
 
         String actualResponse = aiService.greeting(name);
@@ -71,8 +71,28 @@ class AiServiceImplTest {
         assertThat(actualResponse).isEqualTo(expectedResponse);
         verify(chatClientBuilder).build();
         verify(chatClient).prompt();
-        verify(requestSpec).system("Responde siempre en francés y en una sola línea.");
+        verify(requestSpec).system("responde siempre en mandarin y en 5 lineas y abajo su traduccion en español");
         verify(requestSpec).user("Dime hola mundo con mi nombre: Maricela");
+        verify(requestSpec).call();
+        verify(callResponseSpec).content();
+    }
+
+    @Test
+    void askJavaSpringExpertShouldInvokeChatClientWithExpertSystemPromptAndUserPrompt() {
+        String userPrompt = "¿Cuál es la diferencia entre @Component y @Service en Spring Boot?";
+        String expectedResponse = "@Service es una especialización de @Component pensada para la capa de negocio.";
+        when(callResponseSpec.content()).thenReturn(expectedResponse);
+
+        String actualResponse = aiService.askJavaSpringExpert(userPrompt);
+
+        assertThat(actualResponse).isEqualTo(expectedResponse);
+        verify(chatClientBuilder).build();
+        verify(chatClient).prompt();
+        verify(requestSpec).system("""
+                /no_think
+                Eres un experto en Java y Spring Boot. Responde de forma clara y simple.\
+                """);
+        verify(requestSpec).user(userPrompt);
         verify(requestSpec).call();
         verify(callResponseSpec).content();
     }
