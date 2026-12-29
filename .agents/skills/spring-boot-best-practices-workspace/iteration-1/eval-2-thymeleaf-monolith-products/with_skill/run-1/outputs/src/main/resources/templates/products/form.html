@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${isEdit} ? 'Editar producto — Ollama-web-v2' : 'Nuevo producto — Ollama-web-v2'">
+        Producto — Ollama-web-v2
+    </title>
+</head>
+<body>
+<section class="max-w-2xl mx-auto space-y-6">
+    <div class="flex items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900"
+                th:text="${isEdit} ? 'Editar producto' : 'Nuevo producto'">Nuevo producto</h1>
+            <p class="mt-1 text-sm text-slate-600">
+                Completa los datos del catálogo. Los campos marcados son obligatorios.
+            </p>
+        </div>
+        <a th:href="@{/products}"
+           class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">
+            &larr; Volver al listado
+        </a>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <form th:action="${isEdit} ? @{/products/{id}(id=${productId != null ? productId : product.id})} : @{/products}"
+              th:object="${product}"
+              method="post"
+              novalidate
+              class="space-y-5">
+
+            <input th:if="${isEdit}" type="hidden" th:field="*{id}">
+
+            <div>
+                <label for="name" class="block text-sm font-medium text-slate-700">Nombre *</label>
+                <input id="name"
+                       type="text"
+                       th:field="*{name}"
+                       maxlength="150"
+                       required
+                       placeholder="Ej. Teclado mecánico inalámbrico"
+                       class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                <p th:if="${#fields.hasErrors('name')}"
+                   th:errors="*{name}"
+                   class="mt-1 text-xs font-medium text-rose-600">Error en nombre</p>
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-slate-700">Descripción</label>
+                <textarea id="description"
+                          th:field="*{description}"
+                          rows="4"
+                          maxlength="1000"
+                          placeholder="Detalles principales del producto..."
+                          class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"></textarea>
+                <p th:if="${#fields.hasErrors('description')}"
+                   th:errors="*{description}"
+                   class="mt-1 text-xs font-medium text-rose-600">Error en descripción</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="price" class="block text-sm font-medium text-slate-700">Precio *</label>
+                    <input id="price"
+                           type="number"
+                           th:field="*{price}"
+                           step="0.01"
+                           min="0"
+                           required
+                           class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                    <p th:if="${#fields.hasErrors('price')}"
+                       th:errors="*{price}"
+                       class="mt-1 text-xs font-medium text-rose-600">Error en precio</p>
+                </div>
+
+                <div>
+                    <label for="stock" class="block text-sm font-medium text-slate-700">Stock *</label>
+                    <input id="stock"
+                           type="number"
+                           th:field="*{stock}"
+                           step="1"
+                           min="0"
+                           required
+                           class="mt-1 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 shadow-xs focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                    <p th:if="${#fields.hasErrors('stock')}"
+                       th:errors="*{stock}"
+                       class="mt-1 text-xs font-medium text-rose-600">Error en stock</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <a th:href="@{/products}"
+                   class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+                    Cancelar
+                </a>
+                <button type="submit"
+                        class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+                        th:text="${isEdit} ? 'Guardar cambios' : 'Crear producto'">
+                    Crear producto
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

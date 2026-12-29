@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Usa https://start.spring.io/ (starter.zip) con Spring Boot >= 4.1.0 (GA), Java 25, groupId com.codistack.ollama.sb, artifactId/name Ollama-web-v2 e incluye thymeleaf además de web,validation,data-jpa,h2,devtools,actuator.",
+      "passed": true,
+      "evidence": "start.spring.io=True, sb>=4.1=True, java25=True, groupId=True, artifactId=True, deps_with_thymeleaf=True"
+    },
+    {
+      "text": "Usa application.properties (sin .yml/.yaml) con configuración H2 en memoria y ddl-auto=update.",
+      "passed": true,
+      "evidence": "application.properties=True, any_yaml=False, h2_config=True"
+    },
+    {
+      "text": "Organiza las capas Java en controllers, services, repositories, models, dto y mappers bajo el paquete base sanitizado, con DTO Java record excluyendo createdAt/updatedAt y mapper @Component (entityToDto/dtoToEntity).",
+      "passed": true,
+      "evidence": "pkgs=['controllers', 'services', 'repositories', 'models', 'dto', 'mappers'], single_record=True, leaked=[], mapper_ok=True"
+    },
+    {
+      "text": "Implementa un @Controller MVC que valida con @Valid, delega en @Service y pasa únicamente DTOs al Model (nunca entidades JPA).",
+      "passed": true,
+      "evidence": "mvc_controller_ok=True"
+    },
+    {
+      "text": "Crea plantillas Thymeleaf + Tailwind CSS con HTML semántico (<header>, <nav>, <main>, <footer>), contenido principal centrado (max-w-* mx-auto) y la estructura exacta templates/layouts/base.html, templates/fragments/header.html, templates/fragments/footer.html y vista de dominio en subcarpeta.",
+      "passed": true,
+      "evidence": "base=True, header=True, footer=True, domain_views=['src/main/resources/templates/products/form.html', 'src/main/resources/templates/products/list.html'], semantic=True, tailwind_centered=True"
+    },
+    {
+      "text": "Documenta uso del Maven Wrapper (./mvnw -DskipTests spring-boot:run / .\\mvnw.cmd -DskipTests spring-boot:run y test).",
+      "passed": true,
+      "evidence": "mvnw_documented=True"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

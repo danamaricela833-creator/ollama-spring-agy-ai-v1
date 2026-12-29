@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageHeading})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(${activeNav})}"></header>
+
+<main class="main-content">
+    <div class="container container-narrow">
+        <section class="page-header">
+            <div>
+                <h1 th:text="${pageHeading}">Nuevo producto</h1>
+                <p class="subtitle">Completa los datos del producto. Las fechas de creación y actualización se gestionan automáticamente.</p>
+            </div>
+            <a th:href="@{/products}" class="btn btn-ghost">&larr; Volver al catálogo</a>
+        </section>
+
+        <section class="card form-card">
+            <form th:action="@{${formAction}}"
+                  th:object="${productForm}"
+                  method="post"
+                  novalidate>
+
+                <div class="form-group">
+                    <label for="name" class="form-label">Nombre <span class="required">*</span></label>
+                    <input id="name"
+                           type="text"
+                           th:field="*{name}"
+                           class="form-input"
+                           th:classappend="${#fields.hasErrors('name')} ? ' input-error' : ''"
+                           placeholder="Ej. GPU Workstation RTX 4090"
+                           maxlength="150"
+                           required>
+                    <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="form-label">Descripción <span class="required">*</span></label>
+                    <textarea id="description"
+                              th:field="*{description}"
+                              rows="4"
+                              class="form-input"
+                              th:classappend="${#fields.hasErrors('description')} ? ' input-error' : ''"
+                              placeholder="Describe las características principales del producto..."
+                              maxlength="1000"
+                              required></textarea>
+                    <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price" class="form-label">Precio (USD) <span class="required">*</span></label>
+                        <input id="price"
+                               type="number"
+                               step="0.01"
+                               min="0.01"
+                               th:field="*{price}"
+                               class="form-input"
+                               th:classappend="${#fields.hasErrors('price')} ? ' input-error' : ''"
+                               placeholder="0.00"
+                               required>
+                        <p class="field-error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock" class="form-label">Stock disponible <span class="required">*</span></label>
+                        <input id="stock"
+                               type="number"
+                               step="1"
+                               min="0"
+                               th:field="*{stock}"
+                               class="form-input"
+                               th:classappend="${#fields.hasErrors('stock')} ? ' input-error' : ''"
+                               placeholder="0"
+                               required>
+                        <p class="field-error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a th:href="${isEdit} ? @{/products/{id}(id=${productId})} : @{/products}"
+                       class="btn btn-ghost">Cancelar</a>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            th:text="${isEdit} ? 'Guardar cambios' : 'Crear producto'">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

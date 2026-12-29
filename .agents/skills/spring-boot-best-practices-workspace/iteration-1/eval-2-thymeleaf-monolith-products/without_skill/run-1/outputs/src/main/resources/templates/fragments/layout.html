@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | Ollama-web-v2'">Ollama-web-v2</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+<header th:fragment="header(activeNav)" class="site-header">
+    <div class="container header-inner">
+        <a th:href="@{/products}" class="brand">
+            <span class="brand-badge">OW2</span>
+            <span class="brand-text">
+                <strong>Ollama-web-v2</strong>
+                <small>Catálogo de Productos</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a th:href="@{/products}"
+               class="nav-link"
+               th:classappend="${activeNav == 'catalog'} ? ' active' : ''">
+                Catálogo
+            </a>
+            <a th:href="@{/products/new}"
+               class="nav-link"
+               th:classappend="${activeNav == 'new'} ? ' active' : ''">
+                Nuevo producto
+            </a>
+            <a th:href="@{/h2-console}"
+               class="nav-link nav-link-muted"
+               target="_blank"
+               rel="noopener noreferrer">
+                Consola H2
+            </a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container footer-inner">
+        <p class="footer-copy">
+            &copy; <span th:text="${#temporals.year(#temporals.createNow())}">2026</span>
+            <strong>Ollama-web-v2</strong> &mdash; Gestión de catálogo con Spring Web, Thymeleaf y H2.
+        </p>
+        <div class="footer-links">
+            <a th:href="@{/products}">Productos</a>
+            <a th:href="@{/products/new}">Crear</a>
+            <a th:href="@{/h2-console}" target="_blank" rel="noopener noreferrer">H2 Console</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="siteHeader" class="bg-white border-b border-slate-200 shadow-xs">
+    <nav aria-label="Navegación principal"
+         class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a th:href="@{/}" class="text-lg font-semibold tracking-tight text-slate-900 hover:text-indigo-600 transition-colors">
+            Ollama-web-v2
+        </a>
+
+        <ul class="flex items-center gap-6 text-sm font-medium text-slate-600">
+            <li>
+                <a th:href="@{/}" class="hover:text-indigo-600 transition-colors">Inicio</a>
+            </li>
+            <li>
+                <a th:href="@{/products}" class="hover:text-indigo-600 transition-colors">Productos</a>
+            </li>
+            <li>
+                <a th:href="@{/products/new}"
+                   class="inline-flex items-center rounded-lg bg-indigo-600 px-3.5 py-2 text-white hover:bg-indigo-700 transition-colors">
+                    + Nuevo producto
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+</body>
+</html>

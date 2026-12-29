@@ -1,0 +1,26 @@
+package com.codistack.ollama.sb.ollama_web_v2.app.dto;
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
+
+public record ProductDto(
+        Long id,
+        @NotBlank(message = "El nombre del producto es obligatorio")
+        @Size(max = 150, message = "El nombre no puede superar 150 caracteres")
+        String name,
+        @Size(max = 1000, message = "La descripción no puede superar 1000 caracteres")
+        String description,
+        @NotNull(message = "El precio es obligatorio")
+        @DecimalMin(value = "0.00", inclusive = true, message = "El precio no puede ser negativo")
+        @Digits(integer = 10, fraction = 2, message = "El precio debe tener como máximo 10 dígitos enteros y 2 decimales")
+        BigDecimal price,
+        @NotNull(message = "El stock es obligatorio")
+        @Min(value = 0, message = "El stock no puede ser negativo")
+        Integer stock
+) {
+}

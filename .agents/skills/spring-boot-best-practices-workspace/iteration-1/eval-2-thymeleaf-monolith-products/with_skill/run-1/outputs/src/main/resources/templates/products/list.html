@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Productos — Ollama-web-v2</title>
+</head>
+<body>
+<section class="space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Catálogo de productos</h1>
+            <p class="mt-1 text-sm text-slate-600">
+                Gestiona el inventario de productos mediante DTOs record y arquitectura en capas.
+            </p>
+        </div>
+        <a th:href="@{/products/new}"
+           class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
+            + Crear producto
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         role="status"
+         class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+        <span th:text="${successMessage}">Operación realizada con éxito.</span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(products)}"
+         class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">
+        <p class="text-base font-medium text-slate-700">Aún no existen productos registrados.</p>
+        <p class="mt-1 text-sm text-slate-500">Crea el primer producto para comenzar a gestionar el catálogo.</p>
+        <a th:href="@{/products/new}"
+           class="mt-4 inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors">
+            Crear primer producto
+        </a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(products)}"
+         class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-left font-semibold text-slate-700">
+                <tr>
+                    <th scope="col" class="px-4 py-3">ID</th>
+                    <th scope="col" class="px-4 py-3">Producto</th>
+                    <th scope="col" class="px-4 py-3">Precio</th>
+                    <th scope="col" class="px-4 py-3">Stock</th>
+                    <th scope="col" class="px-4 py-3 text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                <tr th:each="product : ${products}" class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-mono text-slate-500" th:text="${product.id}">1</td>
+                    <td class="px-4 py-3">
+                        <div class="font-medium text-slate-900" th:text="${product.name}">Teclado Mecánico</div>
+                        <p th:if="${product.description != null and !#strings.isEmpty(product.description)}"
+                           class="mt-0.5 text-xs text-slate-500 line-clamp-2"
+                           th:text="${product.description}">Descripción del producto</p>
+                    </td>
+                    <td class="px-4 py-3 font-medium text-slate-900 whitespace-nowrap"
+                        th:text="${'$' + #numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                        <span th:classappend="${product.stock > 0} ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'"
+                              class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium"
+                              th:text="${product.stock + ' uds.'}">0 uds.</span>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-2">
+                            <a th:href="@{/products/{id}/edit(id=${product.id})}"
+                               class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 transition-colors">
+                                Editar
+                            </a>
+                            <form th:action="@{/products/{id}/delete(id=${product.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('¿Deseas eliminar este producto?');"
+                                  class="inline">
+                                <button type="submit"
+                                        class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

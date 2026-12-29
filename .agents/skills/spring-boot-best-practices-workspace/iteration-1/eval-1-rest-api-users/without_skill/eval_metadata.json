@@ -1,0 +1,13 @@
+{
+  "eval_id": 1,
+  "eval_name": "rest-api-users",
+  "prompt": "Necesito crear una API REST básica en Spring Boot para gestionar usuarios (nombre completo, email, rol, contraseña y fechas de creación/actualización) para el proyecto actual Ollama-web-v2. Genera el script o comando de inicialización del proyecto, el archivo de configuración de Spring con H2 en memoria, y las clases Java completas para la entidad, repositorio, DTO, mapper, servicio y controlador CRUD.",
+  "assertions": [
+    "Usa https://start.spring.io/ (starter.zip) con Spring Boot >= 4.1.0 (GA, sin SNAPSHOT), Java 25, Maven, groupId com.codistack.ollama.sb, artifactId/name Ollama-web-v2 y dependencias base web,validation,data-jpa,h2,devtools,actuator.",
+    "Usa src/main/resources/application.properties con H2 en memoria (jdbc:h2:mem:testdb, consola H2 habilitada, spring.jpa.hibernate.ddl-auto=update) y no crea archivos .yml ni .yaml.",
+    "Organiza el código en los 6 paquetes explícitos (controllers, services, repositories, models, dto, mappers) bajo el paquete base com.codistack.ollama.sb.ollama_web_v2.app (sanitizando guiones a _).",
+    "Declara el DTO como Java record (nunca class) reutilizado para request y response, excluyendo password y cualquier campo de auditoría (createdAt/updatedAt/created_at/updated_at).",
+    "Implementa un mapper @Component explícito con métodos entityToDto y dtoToEntity, un @Service con inyección por constructor y @Transactional que nunca devuelve entidades, y un @RestController con @Valid y ResponseEntity.",
+    "Documenta verificación de Maven Wrapper (.mvn/, ./mvnw, ./mvnw.cmd) y comandos ./mvnw -DskipTests spring-boot:run y ./mvnw test."
+  ]
+}

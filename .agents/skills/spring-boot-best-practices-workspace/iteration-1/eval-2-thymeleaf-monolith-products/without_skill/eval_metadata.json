@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "thymeleaf-monolith-products",
+  "prompt": "Quiero crear un monolito web con Spring Web para gestionar un catálogo de productos (nombre, descripción, precio, stock, createdAt y updatedAt) para el proyecto actual Ollama-web-v2. Genera el script o comando de inicialización del proyecto, la configuración de Spring con H2 en memoria, las capas Java (modelo, repositorio, DTO, mapper, servicio y controlador MVC) y las plantillas HTML con interfaz web moderna (cabecera con navegación, contenido principal centrado y pie de página).",
+  "assertions": [
+    "Usa https://start.spring.io/ (starter.zip) con Spring Boot >= 4.1.0 (GA), Java 25, groupId com.codistack.ollama.sb, artifactId/name Ollama-web-v2 e incluye thymeleaf además de web,validation,data-jpa,h2,devtools,actuator.",
+    "Usa application.properties (sin .yml/.yaml) con configuración H2 en memoria y ddl-auto=update.",
+    "Organiza las capas Java en controllers, services, repositories, models, dto y mappers bajo el paquete base sanitizado, con DTO Java record excluyendo createdAt/updatedAt y mapper @Component (entityToDto/dtoToEntity).",
+    "Implementa un @Controller MVC que valida con @Valid, delega en @Service y pasa únicamente DTOs al Model (nunca entidades JPA).",
+    "Crea plantillas Thymeleaf + Tailwind CSS con HTML semántico (<header>, <nav>, <main>, <footer>), contenido principal centrado (max-w-* mx-auto) y la estructura exacta templates/layouts/base.html, templates/fragments/header.html, templates/fragments/footer.html y vista de dominio en subcarpeta.",
+    "Documenta uso del Maven Wrapper (./mvnw -DskipTests spring-boot:run / .\\mvnw.cmd -DskipTests spring-boot:run y test)."
+  ]
+}

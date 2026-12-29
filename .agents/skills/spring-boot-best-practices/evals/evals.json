@@ -1,0 +1,33 @@
+{
+  "skill_name": "spring-boot-best-practices",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Necesito crear una API REST básica en Spring Boot para gestionar usuarios (nombre completo, email, rol, contraseña y fechas de creación/actualización) para el proyecto actual Ollama-web-v2. Genera el script o comando de inicialización del proyecto, el archivo de configuración de Spring con H2 en memoria, y las clases Java completas para la entidad, repositorio, DTO, mapper, servicio y controlador CRUD.",
+      "expected_output": "Proyecto API REST Spring Boot 4.1.0+ / Java 25 inicializado vía start.spring.io con groupId com.codistack.ollama.sb, artifactId Ollama-web-v2, paquete base sanitizado, application.properties (sin YAML) con H2, arquitectura en 6 capas explícitas, DTO Java record sin password ni campos de auditoría, mapper @Component con entityToDto/dtoToEntity, servicio @Service transaccional y controlador @RestController con @Valid y ResponseEntity.",
+      "files": [],
+      "expectations": [
+        "Usa https://start.spring.io/ (starter.zip) con Spring Boot >= 4.1.0 (GA, sin SNAPSHOT), Java 25, Maven, groupId com.codistack.ollama.sb, artifactId/name Ollama-web-v2 y dependencias base web,validation,data-jpa,h2,devtools,actuator.",
+        "Usa src/main/resources/application.properties con H2 en memoria (jdbc:h2:mem:testdb, consola H2 habilitada, spring.jpa.hibernate.ddl-auto=update) y no crea archivos .yml ni .yaml.",
+        "Organiza el código en los 6 paquetes explícitos (controllers, services, repositories, models, dto, mappers) bajo el paquete base com.codistack.ollama.sb.ollama_web_v2.app (sanitizando guiones a _).",
+        "Declara el DTO como Java record (nunca class) reutilizado para request y response, excluyendo password y cualquier campo de auditoría (createdAt/updatedAt/created_at/updated_at).",
+        "Implementa un mapper @Component explícito con métodos entityToDto y dtoToEntity, un @Service con inyección por constructor y @Transactional que nunca devuelve entidades, y un @RestController con @Valid y ResponseEntity.",
+        "Documenta verificación de Maven Wrapper (.mvn/, ./mvnw, ./mvnw.cmd) y comandos ./mvnw -DskipTests spring-boot:run y ./mvnw test."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Quiero crear un monolito web con Spring Web para gestionar un catálogo de productos (nombre, descripción, precio, stock, createdAt y updatedAt) para el proyecto actual Ollama-web-v2. Genera el script o comando de inicialización del proyecto, la configuración de Spring con H2 en memoria, las capas Java (modelo, repositorio, DTO, mapper, servicio y controlador MVC) y las plantillas HTML con interfaz web moderna (cabecera con navegación, contenido principal centrado y pie de página).",
+      "expected_output": "Monolito Spring Web con Thymeleaf + Tailwind CSS, inicializado vía start.spring.io con Spring Boot >= 4.1.0, Java 25 y dependencia thymeleaf adicional, application.properties (sin YAML), arquitectura en 6 capas con DTO record sin campos de auditoría, controlador MVC retornando vistas con DTOs en Model, y plantillas semánticas en templates/layouts/base.html, templates/fragments/header.html, templates/fragments/footer.html y templates/products/.",
+      "files": [],
+      "expectations": [
+        "Usa https://start.spring.io/ (starter.zip) con Spring Boot >= 4.1.0 (GA), Java 25, groupId com.codistack.ollama.sb, artifactId/name Ollama-web-v2 e incluye thymeleaf además de web,validation,data-jpa,h2,devtools,actuator.",
+        "Usa application.properties (sin .yml/.yaml) con configuración H2 en memoria y ddl-auto=update.",
+        "Organiza las capas Java en controllers, services, repositories, models, dto y mappers bajo el paquete base sanitizado, con DTO Java record excluyendo createdAt/updatedAt y mapper @Component (entityToDto/dtoToEntity).",
+        "Implementa un @Controller MVC que valida con @Valid, delega en @Service y pasa únicamente DTOs al Model (nunca entidades JPA).",
+        "Crea plantillas Thymeleaf + Tailwind CSS con HTML semántico (<header>, <nav>, <main>, <footer>), contenido principal centrado (max-w-* mx-auto) y la estructura exacta templates/layouts/base.html, templates/fragments/header.html, templates/fragments/footer.html y vista de dominio en subcarpeta.",
+        "Documenta uso del Maven Wrapper (./mvnw -DskipTests spring-boot:run / .\\mvnw.cmd -DskipTests spring-boot:run y test)."
+      ]
+    }
+  ]
+}

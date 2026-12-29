@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Usa https://start.spring.io/ (starter.zip) con Spring Boot >= 4.1.0 (GA, sin SNAPSHOT), Java 25, Maven, groupId com.codistack.ollama.sb, artifactId/name Ollama-web-v2 y dependencias base web,validation,data-jpa,h2,devtools,actuator.",
+      "passed": false,
+      "evidence": "start.spring.io=True, sb>=4.1=False, java25=False, groupId=False, artifactId=True, deps=False"
+    },
+    {
+      "text": "Usa src/main/resources/application.properties con H2 en memoria (jdbc:h2:mem:testdb, consola H2 habilitada, spring.jpa.hibernate.ddl-auto=update) y no crea archivos .yml ni .yaml.",
+      "passed": false,
+      "evidence": "application.properties=False, any_yaml=True, h2_config=False"
+    },
+    {
+      "text": "Organiza el código en los 6 paquetes explícitos (controllers, services, repositories, models, dto, mappers) bajo el paquete base com.codistack.ollama.sb.ollama_web_v2.app (sanitizando guiones a _).",
+      "passed": false,
+      "evidence": "Paquetes encontrados bajo src/main/java/com/codistack/ollama/sb/ollama_web_v2/app/: [] (0/6)"
+    },
+    {
+      "text": "Declara el DTO como Java record (nunca class) reutilizado para request y response, excluyendo password y cualquier campo de auditoría (createdAt/updatedAt/created_at/updated_at).",
+      "passed": false,
+      "evidence": "dto_files=['src/main/java/com/ollamaweb/api/dto/UserCreateRequest.java', 'src/main/java/com/ollamaweb/api/dto/UserResponse.java', 'src/main/java/com/ollamaweb/api/dto/UserUpdateRequest.java'], single_unified=False, all_records=False, leaked_fields=['createdAt', 'password', 'updatedAt']"
+    },
+    {
+      "text": "Implementa un mapper @Component explícito con métodos entityToDto y dtoToEntity, un @Service con inyección por constructor y @Transactional que nunca devuelve entidades, y un @RestController con @Valid y ResponseEntity.",
+      "passed": false,
+      "evidence": "mapper_ok=False, service_ok=True, controller_ok=True"
+    },
+    {
+      "text": "Documenta verificación de Maven Wrapper (.mvn/, ./mvnw, ./mvnw.cmd) y comandos ./mvnw -DskipTests spring-boot:run y ./mvnw test.",
+      "passed": false,
+      "evidence": "mvnw_wrapper_and_commands_documented=False"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 6,
+    "total": 6,
+    "pass_rate": 0.0
+  }
+}

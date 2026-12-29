@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${product.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header(${activeNav})}"></header>
+
+<main class="main-content">
+    <div class="container container-narrow">
+        <section class="page-header">
+            <div>
+                <span class="eyebrow" th:text="'Producto #' + ${product.id}">Producto #1</span>
+                <h1 th:text="${product.name}">Nombre del producto</h1>
+            </div>
+            <a th:href="@{/products}" class="btn btn-ghost">&larr; Volver al catálogo</a>
+        </section>
+
+        <div th:if="${successMessage}" class="alert alert-success" role="status" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-error" role="alert" th:text="${errorMessage}"></div>
+
+        <section class="card detail-card">
+            <div class="detail-metrics">
+                <div class="metric">
+                    <span class="metric-label">Precio</span>
+                    <strong class="metric-value"
+                            th:text="'$' + ${#numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}">
+                        $0.00
+                    </strong>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Stock actual</span>
+                    <div>
+                        <span class="badge"
+                              th:classappend="${product.stock == 0} ? ' badge-danger' : (${product.stock <= 5} ? ' badge-warning' : ' badge-success')"
+                              th:text="${product.stock} + ' unidades'">
+                            0 unidades
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h2>Descripción</h2>
+                <p class="detail-description" th:text="${product.description}">Descripción completa del producto.</p>
+            </div>
+
+            <dl class="meta-grid">
+                <div>
+                    <dt>Fecha de creación (createdAt)</dt>
+                    <dd th:text="${product.createdAt != null ? #temporals.format(product.createdAt, 'dd/MM/yyyy HH:mm:ss') : '-'}">
+                        -
+                    </dd>
+                </div>
+                <div>
+                    <dt>Última actualización (updatedAt)</dt>
+                    <dd th:text="${product.updatedAt != null ? #temporals.format(product.updatedAt, 'dd/MM/yyyy HH:mm:ss') : '-'}">
+                        -
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="detail-actions">
+                <a th:href="@{/products/{id}/edit(id=${product.id})}" class="btn btn-primary">Editar producto</a>
+                <form th:action="@{/products/{id}/delete(id=${product.id})}"
+                      method="post"
+                      class="inline-form"
+                      onsubmit="return confirm('¿Seguro que deseas eliminar este producto?');">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
